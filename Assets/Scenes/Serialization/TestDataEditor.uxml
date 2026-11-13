@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scenes/Serialization/TestDataEditor.uss?fileID=7433441132597879392&amp;guid=f048c1d88a71b1247992defc27204f93&amp;type=3#TestDataEditor"/>
+    <ui:TextField picking-mode="Ignore" label="File Name" name="filename" value="create or load a file..." style="height: 42px; -unity-text-outline-color: rgb(255, 255, 255); color: rgb(0, 0, 0); -unity-font-style: bold;"/>
+    <ui:Button text="Create" display-tooltip-when-elided="true" name="create" style="width: 135px; white-space: nowrap; height: 18px;"/>
+    <ui:Button text="Load" display-tooltip-when-elided="true" name="load" style="width: 135px; height: 18px;"/>
+    <ui:Button text="Save" display-tooltip-when-elided="true" name="save" style="width: 135px; height: 18px;"/>
+    <ui:VisualElement focusable="true" name="data-editor" style="flex-grow: 1;">
+        <ui:TextField picking-mode="Ignore" label="name" value="filler text" name="name" style="color: rgb(0, 0, 0); -unity-font-style: bold;"/>
+        <ui:TextField picking-mode="Ignore" label="int" value="0" name="int" style="color: rgb(0, 0, 0); -unity-font-style: bold;"/>
+        <ui:TextField picking-mode="Ignore" label="float" value="0" name="float" style="color: rgb(0, 0, 0); -unity-font-style: bold;"/>
+        <ui:ListView focusable="true" name="list" show-border="true"/>
+    </ui:VisualElement>
+</ui:UXML>
