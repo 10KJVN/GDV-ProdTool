@@ -20,9 +20,9 @@ namespace AmazingTool_2026
         public VisualElement dataEditor;
 
         // TODO: Add Serializers (xml, json), (replace with strategy for binary later)
-        public XmlSerializer xmlSerializer;
+        public XmlSerializer xmlFormatter;
         
-        public XmlStrategy<TestData> xmlStrategy = new();
+        public XmlStrategy<TestData> xmlStrategy;
         public JsonStrategy<TestData> jsonStrategy = new();
         
         public DocumentSerializer documentSerializer = new();
@@ -58,9 +58,11 @@ namespace AmazingTool_2026
             #endregion
 
             // TODO: Initialize serializer(s)
-            xmlSerializer = new XmlSerializer(typeof(TestData));
-            
-		}
+            xmlFormatter = new XmlSerializer(typeof(TestData)); // a xml-styled formatter for TestData fields?
+
+            xmlStrategy = new XmlStrategy<TestData>();
+            Debug.Log($"{xmlStrategy}: XML Strategy exists?");
+        }
 
         IEnumerator ChangeChecker() {
             // TODO: Focus Events... apply changes on select/deselect/return/..., etc.
@@ -101,6 +103,8 @@ namespace AmazingTool_2026
 
             // TODO: SAVE
             //xmlSerializer.Serialize(url, myData);
+            FileHandler.SaveToJSON(activeUrl, myData.name);
+            Debug.Log("SAVE input has been received"); //???
         }
 
 	    #region UI stuff
