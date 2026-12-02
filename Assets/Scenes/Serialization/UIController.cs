@@ -19,7 +19,13 @@ namespace AmazingTool_2026
         public TextField nameField, intField, floatField;
         public VisualElement dataEditor;
 
-        // TODO: Add Serializers (xml, json), (replace with strategy for binary later) 
+        // TODO: Add Serializers (xml, json), (replace with strategy for binary later)
+        public XmlSerializer xmlSerializer;
+        
+        public XmlStrategy<TestData> xmlStrategy = new();
+        public JsonStrategy<TestData> jsonStrategy = new();
+        
+        public DocumentSerializer documentSerializer = new();
 
         private string activeUrl = null;
 
@@ -52,6 +58,8 @@ namespace AmazingTool_2026
             #endregion
 
             // TODO: Initialize serializer(s)
+            xmlSerializer = new XmlSerializer(typeof(TestData));
+            
 		}
 
         IEnumerator ChangeChecker() {
@@ -79,6 +87,7 @@ namespace AmazingTool_2026
             string[] url = StandaloneFileBrowser.OpenFilePanel("Select File", Application.persistentDataPath, "*", false);
 
 			// TODO: LOAD
+            //xmlSerializer.Deserialize(xmlReader:);
 
 			UpdateEditorDisplay();
         }
@@ -86,12 +95,13 @@ namespace AmazingTool_2026
         public void SaveButton_clicked() 
         {
             Debug.Log("SAVE");
-            // string url = StandaloneFileBrowser.SaveFilePanel("Select File", Application.persistentDataPath, "newFile.txt", "");
+            string url = StandaloneFileBrowser.SaveFilePanel("Select File", Application.persistentDataPath, "newFile.txt", "");
 
             if (string.IsNullOrEmpty(activeUrl)) return;    // invalid
 
             // TODO: SAVE
-		}
+            //xmlSerializer.Serialize(url, myData);
+        }
 
 	    #region UI stuff
 

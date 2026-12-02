@@ -6,8 +6,8 @@ namespace AmazingTool_2026
 {
 	public interface ISerializationStrategy<T>
 	{
-		T Deserialize(Stream stream);
-		void Serialize(Stream stream, T data);
+		T Deserialize(Stream stream); // aka Load
+		void Serialize(Stream stream, T data); // aka Save
 	}
 
 	// Strategy Pattern's option 01: XML
