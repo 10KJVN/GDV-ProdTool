@@ -15,6 +15,7 @@ namespace AmazingTool_2026
         public TextField fileNameInput;
         public Button createButton, saveButton, loadButton;
         public TestData myData;
+        public DocumentData myMockDocument;
 
         public TextField nameField, intField, floatField;
         public VisualElement dataEditor;
@@ -103,8 +104,10 @@ namespace AmazingTool_2026
 
             // TODO: SAVE
             //xmlSerializer.Serialize(url, myData);
-            FileHandler.SaveToJSON(activeUrl, myData.name);
+            FileHandler.SaveToJSON(url, myData.name);
             Debug.Log("SAVE input has been received"); //???
+            
+            //FileHandler.SaveToJSON(url, myMockDocument.documentName);
         }
 
 	    #region UI stuff
@@ -115,6 +118,9 @@ namespace AmazingTool_2026
             myData.name = nameField.text;
             myData.someInt = SanitizeInt(intField);
             myData.someFloat = SanitizeFloat(floatField);
+
+            // if (myMockDocument == null) myMockDocument = new DocumentData();
+            // myMockDocument.documentName = nameField.text;
         }
 
         private int SanitizeInt( TextField field ) {

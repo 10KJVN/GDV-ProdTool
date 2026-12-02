@@ -15,6 +15,10 @@ public class DocumentData
     public string documentName = "Untitled";
     public List<ShapeData> shapes = new();
 
+    public DocumentData()
+    {
+        Debug.Log("CTOR: " + documentName);
+    }
 }
 
 [Serializable]
