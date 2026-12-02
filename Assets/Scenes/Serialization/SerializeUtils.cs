@@ -10,6 +10,7 @@ namespace AmazingTool_2026
 		void Serialize(Stream stream, T data);
 	}
 
+	// Strategy Pattern's option 01: XML
 	public class XmlStrategy<T> : ISerializationStrategy<T>
 	{
 		private XmlSerializer formatter;
@@ -33,6 +34,7 @@ namespace AmazingTool_2026
 	}
 
 
+	// Strategy Pattern's option 02: JSON 
 	public class JsonStrategy<T> : ISerializationStrategy<T>
 	{
 
