@@ -26,6 +26,19 @@ public static class FileHandler
         string content = JsonUtility.ToJson(toSave);
         WriteFile(GetPath(filename), content);
     }
+    
+    public static void SaveToJSONAtPath<T>(T data, string fullPath)
+    {
+        string content = JsonUtility.ToJson(data, true);
+        string directory = Path.GetDirectoryName(fullPath);
+
+        if (!string.IsNullOrEmpty(directory))
+        { 
+            Directory.CreateDirectory(directory);
+        }
+        
+        File.WriteAllText(fullPath, content);
+    }
 
     public static List<T> ReadListFromJSON<T>(string filename)
     {
@@ -53,7 +66,24 @@ public static class FileHandler
         T response = JsonUtility.FromJson<T> (content);
 
         return response; 
-    }    
+    }
+    
+    public static T ReadFromJSONAtPath<T>(string fullPath) where T : class
+    {
+        if (!File.Exists(fullPath))
+        { 
+            return null;
+        }
+        
+        string content = File.ReadAllText(fullPath);
+
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return null;
+        }
+
+        return JsonUtility.FromJson<T>(content);
+    }
 
     private static string GetPath(string filename)
     {

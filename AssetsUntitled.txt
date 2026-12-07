@@ -1,5 +1,7 @@
 {
     "schemaVersion": 1,
     "documentName": "Untitled",
+    "documentId": "",
+    "shapes": [],
     "fullPath": "C:/Users/Jahva/Documents/Unity/GDV-ProdTool/AssetsUntitled.txt"
 }
