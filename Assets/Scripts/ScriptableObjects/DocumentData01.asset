@@ -13,5 +13,11 @@ MonoBehaviour:
   m_Name: DocumentData01
   m_EditorClassIdentifier: Assembly-CSharp::DocumentData
   schemaVersion: 1
-  documentName: Untitled
+  documentName: FirstTitle
+  documentId: No ID assigned yet!
+  shapes:
+  - id: FirstShape
+    position: {x: 23, y: 45}
+    size: {x: 1, y: 1}
+    fillColor: {r: 1, g: 0, b: 0, a: 0}
   fullPath: C:/Users/Jahva/Documents/Unity/GDV-ProdTool/AssetsUntitled.txt

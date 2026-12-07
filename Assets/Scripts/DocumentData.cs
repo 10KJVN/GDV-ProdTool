@@ -9,21 +9,18 @@ using UnityEngine;
 /// 2. Shape representing the thing you've worked on?
 /// </summary>
 
-[Serializable] [CreateAssetMenu(fileName = "DocumentData", menuName = "MyTool/DocumentData")]
-public class DocumentData : ScriptableObject
+[Serializable]
+public class DocumentData
 {
     // alleen int, float en strings kunnen worden gesaved
     public int schemaVersion = 1;
     public string documentName = "Untitled";
-    public string fullPath;
+    public string documentId;
     
-    //public List<ShapeData> shapes = new();
-
-    public DocumentData()
-    {
-        Debug.Log("CTOR: " + documentName);
-        ValidateContext();
-    }
+    public List<ShapeData> shapes = new();
+    
+    // JSON related fields
+    public string fullPath;
 
     // Checks whether app is in editor or standalone context
     private void ValidateContext()
@@ -45,6 +42,26 @@ public class DocumentData : ScriptableObject
         writer.WriteLine(JsonUtility.ToJson(this, true));
         writer.Close();
         writer.Dispose();
+    }
+
+    private void CheckIfFileExists()
+    {
+        if (File.Exists(fullPath))
+        {
+
+            // Returns a string with all information of the file in it.
+            // And converts it into an object thanks to 'FromJson'
+
+        }
+        StreamReader reader = new StreamReader(fullPath);
+        DocumentData saveData = JsonUtility.FromJson<DocumentData>(reader.ReadToEnd());
+
+        // Copy the data from the SD to an object you'd want to use.
+        shapes[0].id = saveData.documentId;
+            
+        // Cleanup  
+        reader.Close();
+        reader.Dispose();
     }
 }
 
