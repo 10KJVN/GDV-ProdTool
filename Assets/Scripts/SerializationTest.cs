@@ -10,11 +10,16 @@ public class SerializationTest : MonoBehaviour
     public string manualFileName;
     // private string _manualFileName;
     
-    private DocumentData currentDocument;
+    private DocumentData _currentDocument;
+    [SerializeField] private bool isCustomDocument;
+
+    private DocumentData _selectedDocument;
+
+    public string mostRecentFile { get; protected set; }
 
     private void Awake()
     {
-        if (currentDocument == null)
+        if (_currentDocument == null)
         {
             Debug.LogWarning("On Awake: No document found!");
         }
@@ -22,54 +27,100 @@ public class SerializationTest : MonoBehaviour
 
     private void Start()
     {
-        if (currentDocument == null)
+        if (_currentDocument == null)
         {
             Debug.LogWarning("On Start: Still no document found!");
+            _selectedDocument = null;
         }
     }
 
-    [ContextMenu("Create Document with inserted name")]
+    [ContextMenu("Create Document")]
     private void CreateTestDocument()
     {
-        DocumentData newDocument = new()
+        if (string.IsNullOrEmpty(manualFileName))
         {
-            documentId = Guid.NewGuid().ToString(),
-            documentName = manualFileName,
-        };
+            // Create a new document - using fallback
+            DocumentData document = new DocumentData
+            {
+                documentId = Guid.NewGuid().ToString(),
+                documentName = "My Fallback DocumentName!"
+            };
+            
+            _currentDocument = document;
+        }
+        else
+        {
+            // Creates a new document w/ manually assigned name.
+            DocumentData newDocument = new()
+            {
+                documentId = Guid.NewGuid().ToString(),
+                documentName = manualFileName,
+            };
+            
+            _currentDocument = newDocument;
+        }
         
-        FileHandler.SaveToJSON(newDocument, (manualFileName + ".json"));
-        Debug.Log($"Created document with name: {newDocument.documentName}");
-        
-        currentDocument = newDocument;
-        Debug.Log($"Current Targeted document cached as: {currentDocument.documentName}");
+        Debug.Log($"Current Document is: " + _currentDocument);
     }
 
     [ContextMenu("Save Test Document")]
     private void SaveTestDocument()
     {
         // Create a new document
-        DocumentData document = new DocumentData
-        {
-            documentId = Guid.NewGuid().ToString(),
-            documentName = "My First Document"
-        };
+        // DocumentData document = new DocumentData
+        // {
+        //     documentId = Guid.NewGuid().ToString(),
+        //     documentName = "My First Document"
+        // };
 
         // Add a test shape
-        ShapeData shape = new ShapeData
-        {
-            id = "shape_001",
-            position = new Vector2(100, 200),
-            size = new Vector2(150, 150),
-            fillColor = Color.cyan
-        };
+        // ShapeData shape = new ShapeData
+        // {
+        //     id = "shape_001",
+        //     position = new Vector2(100, 200),
+        //     size = new Vector2(150, 150),
+        //     fillColor = Color.cyan
+        // };
+        
+        //AddRandomShape();
 
-        document.shapes.Add(shape);
+        // _currentDocument.shapes.Add(shape);
 
         // Save document
-        FileHandler.SaveToJSON(document, FileName);
 
-        Debug.Log("Document saved!");
-        Debug.Log(Application.persistentDataPath + "/" + FileName);
+        var fallbackFileName = FileName; // const member var, ln 8
+        var customFileName = _currentDocument.documentName + ".json";
+        
+        // var locallySelectedDocument = _selectedDocument; // should be null here.
+        var fallbackDocument = false;
+        var customDocument = false;
+
+        if (string.IsNullOrEmpty(customFileName))
+        {
+            FileHandler.SaveToJSON(_currentDocument, fallbackFileName);
+            fallbackDocument = true;
+            
+            Debug.Log("Document saved! AS FALLBACK !");
+            Debug.Log(Application.persistentDataPath + "/" + fallbackFileName);
+        }
+        else
+        {
+            FileHandler.SaveToJSON(_currentDocument, customFileName);
+            customDocument = true;
+            
+            Debug.Log("Document saved! AS CUSTOM !");
+            Debug.Log(Application.persistentDataPath + "/" + customFileName);
+        }
+
+        if (fallbackDocument)
+        {
+            isCustomDocument = false;
+        }
+
+        if (customDocument)
+        {
+            isCustomDocument = true;
+        }
     }
 
     [ContextMenu("Add Random Shape")]
@@ -90,20 +141,18 @@ public class SerializationTest : MonoBehaviour
         
         Debug.Log($"Added shape with id: {randomShape.id}");
         Debug.Log($"Type: {randomShape.type}");
-        Debug.Log($"Position: {randomShape.position}");
-        Debug.Log($"Size: {randomShape.size}");
-        Debug.Log($"Fill Color: {randomShape.fillColor}");
         
-        currentDocument?.shapes.Add(randomShape);
-        Debug.Log($"Added this shape: {randomShape.id} to the list!");
+        _currentDocument.shapes.Add(randomShape);
+        Debug.Log($"Added ID: {randomShape.id} to {_currentDocument}'s list!");
         
         // Save to the current targeted document, with that filename?
-        FileHandler.SaveToJSON(currentDocument, currentDocument.documentName);
+        FileHandler.SaveToJSON(_currentDocument, _currentDocument.documentName);
         
-        Debug.Log($"Maybe it saved the newly added random shape? See:" + Application.persistentDataPath + "/" + FileName);
-        Debug.Log($"Does the FileName match the {currentDocument.documentName} file?");
+        Debug.Log($"Maybe it saved the newly added random shape? See: " + Application.persistentDataPath + "/" + FileName);
+        Debug.Log($"Does the FileName match the {_currentDocument.documentName} file?");
     }
 
+    // TODO: MAKE THAT FILENAME DYNAMIC SOMEHOW
     [ContextMenu("Load Test Document")]
     private void LoadTestDocument()
     {
