@@ -14,6 +14,7 @@ public class SerializationTest : MonoBehaviour
     [SerializeField] private bool isCustomDocument;
 
     private DocumentData _selectedDocument;
+    private string _fileToLoad;
 
     public string mostRecentFile { get; protected set; }
 
@@ -145,20 +146,26 @@ public class SerializationTest : MonoBehaviour
         _currentDocument.shapes.Add(randomShape);
         Debug.Log($"Added ID: {randomShape.id} to {_currentDocument}'s list!");
         
-        // Save to the current targeted document, with that filename?
-        FileHandler.SaveToJSON(_currentDocument, _currentDocument.documentName);
+        var targetedFileName = _currentDocument.documentName + ".json";
         
-        Debug.Log($"Maybe it saved the newly added random shape? See: " + Application.persistentDataPath + "/" + FileName);
-        Debug.Log($"Does the FileName match the {_currentDocument.documentName} file?");
+        // Save to the current targeted document, with that filename?
+        FileHandler.SaveToJSON(_currentDocument, targetedFileName);
+        
+        Debug.Log($"Maybe it saved the newly added random shape? See: " + Application.persistentDataPath + "/" + targetedFileName);
+        Debug.Log($"Does the FileName match the document name: {_currentDocument.documentName} ?");
+
+        _selectedDocument = _currentDocument;
     }
 
     // TODO: MAKE THAT FILENAME DYNAMIC SOMEHOW
     [ContextMenu("Load Test Document")]
     private void LoadTestDocument()
     {
+        _fileToLoad = _selectedDocument.documentName + ".json";
+        
         // Read document from disk
         DocumentData loadedDocument =
-            FileHandler.ReadFromJSON<DocumentData>(FileName);
+            FileHandler.ReadFromJSON<DocumentData>(_fileToLoad);
 
         if (loadedDocument == null)
         {
@@ -172,8 +179,15 @@ public class SerializationTest : MonoBehaviour
 
         if (loadedDocument.shapes.Count > 0)
         {
+            Debug.Log($"shape count: {loadedDocument.shapes.Count}");
             Debug.Log("First shape ID: " +
                       loadedDocument.shapes[0].id);
+        }
+
+        foreach (var shape in loadedDocument.shapes)
+        {
+            Debug.Log("Shape ID: " + shape.id);
+            Debug.Log("Type: " + shape.type);
         }
     }
 }
