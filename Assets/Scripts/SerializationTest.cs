@@ -161,6 +161,8 @@ public class SerializationTest : MonoBehaviour
     [ContextMenu("Load Test Document")]
     private void LoadTestDocument()
     {
+        // Will get null ref if you quit play and try again next session.
+        // Should add if/else with the fallback or error handling here.
         _fileToLoad = _selectedDocument.documentName + ".json";
         
         // Read document from disk
