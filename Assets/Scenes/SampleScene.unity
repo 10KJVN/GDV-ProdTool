@@ -520,6 +520,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00f528d2b0b54b5c983e8d5de202b927, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SerializationTest
+  manualFileName: JahvasBestand03
+  isCustomDocument: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

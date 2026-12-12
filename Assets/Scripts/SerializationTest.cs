@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Globalization;
+using System.IO;
 using Random = UnityEngine.Random;
 
 public class SerializationTest : MonoBehaviour
@@ -16,7 +17,10 @@ public class SerializationTest : MonoBehaviour
     private DocumentData _selectedDocument;
     private string _fileToLoad;
 
+    private const string LastDocumentKey = "LastDocumentPath";
     public string mostRecentFile { get; protected set; }
+    
+    private string _currentFilePath;
 
     private void Awake()
     {
@@ -28,10 +32,15 @@ public class SerializationTest : MonoBehaviour
 
     private void Start()
     {
-        if (_currentDocument == null)
+        string lastPath = PlayerPrefs.GetString(LastDocumentKey, string.Empty);
+        
+        if (!string.IsNullOrEmpty(lastPath) && File.Exists(lastPath))
         {
-            Debug.LogWarning("On Start: Still no document found!");
-            _selectedDocument = null;
+            LoadFromPath(lastPath);
+        }
+        else
+        {
+            CreateTestDocument();
         }
     }
 
@@ -62,6 +71,7 @@ public class SerializationTest : MonoBehaviour
         }
         
         Debug.Log($"Current Document is: " + _currentDocument);
+        _currentFilePath = Application.persistentDataPath + "/" + _currentDocument.documentName;
     }
 
     [ContextMenu("Save Test Document")]
@@ -129,8 +139,8 @@ public class SerializationTest : MonoBehaviour
     {
         var randomShape = new ShapeData
         {
-            // Maybe refactor to Hash w/ Unique ID
-            id = Random.Range(0f, 999f).ToString(),
+            // good enough Unique ID Generator
+            id = Guid.NewGuid().ToString("N"),
             
             type = (ShapeType)Random.Range(0, Enum.GetNames(typeof(ShapeType)).Length),
             
@@ -163,7 +173,18 @@ public class SerializationTest : MonoBehaviour
     {
         // Will get null ref if you quit play and try again next session.
         // Should add if/else with the fallback or error handling here.
-        _fileToLoad = _selectedDocument.documentName + ".json";
+
+        if (_fileToLoad == null)
+        {
+            Debug.LogError("No file to load found - Falling back!");
+            _fileToLoad = FileName;
+        }
+        else
+        {
+            _fileToLoad = _selectedDocument.documentName + ".json";    
+        }
+        
+        _fileToLoad = Application.persistentDataPath + "/" + _fileToLoad;
         
         // Read document from disk
         DocumentData loadedDocument =
@@ -192,4 +213,27 @@ public class SerializationTest : MonoBehaviour
             Debug.Log("Type: " + shape.type);
         }
     }
+    
+    private void LoadFromPath(string path)
+    {
+        DocumentData loadedDocument =
+            FileHandler.ReadFromJSONAtPath<DocumentData>(path);
+
+        if (loadedDocument == null)
+        {
+            Debug.LogError("Failed to load document.");
+            return;
+        }
+
+        _currentDocument = loadedDocument;
+        _currentFilePath = path;
+
+        PlayerPrefs.SetString(LastDocumentKey, path);
+        PlayerPrefs.Save();
+
+        Debug.Log("Restored document: " +
+                  _currentDocument.documentName);
+    }
+    
+    // TODO: USE SaveToJSONAtPath over old save maybe? Somewhere??
 }

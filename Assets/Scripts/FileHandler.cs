@@ -29,6 +29,8 @@ public static class FileHandler
     
     public static void SaveToJSONAtPath<T>(T data, string fullPath)
     {
+        Debug.Log(GetPath(fullPath));
+        
         string content = JsonUtility.ToJson(data, true);
         string directory = Path.GetDirectoryName(fullPath);
 
@@ -70,6 +72,8 @@ public static class FileHandler
     
     public static T ReadFromJSONAtPath<T>(string fullPath) where T : class
     {
+        Debug.Log(GetPath(fullPath));
+        
         if (!File.Exists(fullPath))
         { 
             return null;
