@@ -13,6 +13,8 @@ public class DocumentData
     public int schemaVersion = 1;
     
     public string documentName = "Untitled";
+    
+    // Identifies the document
     public string documentId;
     
     public List<ShapeData> shapes = new();
@@ -21,7 +23,9 @@ public class DocumentData
 [Serializable]
 public class ShapeData
 {
-    public string id;
+    // Identifies an individual shape
+    public string id; 
+    
     public ShapeType type;
     
     public Vector2 position;
