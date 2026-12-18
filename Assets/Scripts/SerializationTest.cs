@@ -207,17 +207,17 @@ public class SerializationTest : MonoBehaviour
         Debug.Log($"Added shape with id: {randomShape.id}");
         Debug.Log($"Type: {randomShape.type}");
         
-        _currentDocument.shapes.Add(randomShape);
-        Debug.Log($"Added ID: {randomShape.id} to {_currentDocument}'s list!");
+        _currentDocument.shapes.Add(randomShape);        
+        // Debug.Log($"Added ID: {randomShape.id} to {_currentDocument}'s list!");
         
         // Might need to comment this out -> Function or event call?
-        var targetedFileName = _currentDocument.documentName + ".json";
-        
-        // Save to the current targeted document, with that filename?
-        FileHandler.SaveToJSON(_currentDocument, targetedFileName);
-        
-        Debug.Log($"Maybe it saved the newly added random shape? See: " + Application.persistentDataPath + "/" + targetedFileName);
-        Debug.Log($"Does the FileName match the document name: {_currentDocument.documentName} ?");
+        // var targetedFileName = _currentDocument.documentName + ".json";
+        //
+        // // Save to the current targeted document, with that filename?
+        // FileHandler.SaveToJSON(_currentDocument, targetedFileName);
+        //
+        // Debug.Log($"Maybe it saved the newly added random shape? See: " + Application.persistentDataPath + "/" + targetedFileName);
+        // Debug.Log($"Does the FileName match the document name: {_currentDocument.documentName} ?");
 
         // _selectedDocument = _currentDocument;
     }

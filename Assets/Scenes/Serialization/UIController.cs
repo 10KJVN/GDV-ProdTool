@@ -10,6 +10,10 @@ using UnityEngine.UIElements;
 
 namespace AmazingTool_2026
 {
+    /// <summary>
+    /// User facing interface allowing them to click options such as:
+    /// Create, save, load. Eventually open etc.
+    /// </summary>
     public class UIController : MonoBehaviour
     {
         public TextField fileNameInput;
